@@ -333,9 +333,9 @@ ALTER TABLE note ADD COLUMN workspace_uuid TEXT;
 CREATE INDEX IF NOT EXISTS idx_note_workspace ON note (workspace_uuid);
 ```
 
-### Schema file versioning (`db-schema/`)
+### Schema file versioning (`design/db-schema/`)
 
-Schema SQL files in `*-specs/db-schema/` follow semantic-style versioning starting from the idempotent MVP baseline `v1.0.0.sql`:
+Schema SQL files in `*-specs/design/db-schema/` follow semantic-style versioning starting from the idempotent MVP baseline `v1.0.0.sql`:
 
 | Change type | Version bump | Example | When used |
 |---|---|---|---|
