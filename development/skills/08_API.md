@@ -2,7 +2,7 @@
 
 **Purpose:** This document defines the backend API surface and conventions for Eclipse / OJT Chronicle (`eclipse-api`), covering Supabase PostgREST CRUD and Supabase Edge Functions.
 
-**Confidence note:** Verified against `README.md` and `eclipse-specs/db-schema/v1.0.0.sql` on 2026-11-20. Edge Functions are not yet implemented in `eclipse-api`.
+**Confidence note:** Verified against `README.md` and `eclipse-specs/design/db-schema/v1.0.0.sql` on 2026-11-20. Edge Functions are not yet implemented in `eclipse-api`.
 
 ## Backend Architecture (No Custom REST Server)
 

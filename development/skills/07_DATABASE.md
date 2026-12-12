@@ -2,11 +2,11 @@
 
 **Purpose:** This document defines the database identity strategy, integrity invariants, security grants, and migration rules for Eclipse / OJT Chronicle.
 
-**Confidence note:** Verified against `eclipse-specs/db-schema/v1.0.0.sql` and `eclipse-specs/db-design-choices.md` on 2026-11-20. No migrations are committed in `eclipse-api` yet.
+**Confidence note:** Verified against `eclipse-specs/design/db-schema/v1.0.0.sql` and `eclipse-specs/design/db-design-choices.md` on 2026-11-20. No migrations are committed in `eclipse-api` yet.
 
 ## Identity strategy
 
-Follow [db-design-choices.md](../db-design-choices.md):
+Follow [db-design-choices.md](../../design/db-design-choices.md):
 - **Server-only surrogate PK:** Every public table has `id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY` strictly for B-tree locality and server arrival order. Never expose, sync, or reference `id` in foreign keys.
 - **Global UUID identity:** Every table has `uuid uuid NOT NULL UNIQUE`, and all cross-table links use `*_uuid` columns (`user_uuid`, `ojt_profile_uuid`, `category_uuid`, `entry_uuid`, `accepted_revision_uuid`, `revision_uuid`).
 - **Omitted server `REFERENCES` on domain tables:** Only `profiles.uuid -> auth.users(id) ON DELETE CASCADE` is declared as a server FK. Omitting domain `REFERENCES` preserves compatibility with future offline-first out-of-order sync batches. *Miss → deleting a parent row in Postgres will NOT cascade to child tables; `delete-entry` and `delete-account` Edge Functions must explicitly delete all child rows.*
@@ -38,7 +38,7 @@ Follow [db-design-choices.md](../db-design-choices.md):
 
 ## Migration strategy
 
-- Authoritative spec baseline lives in `eclipse-specs/db-schema/v1.0.0.sql`; executable migrations live in `eclipse-api/supabase/migrations/`.
+- Authoritative spec baseline lives in `eclipse-specs/design/db-schema/v1.0.0.sql`; executable migrations live in `eclipse-api/supabase/migrations/`.
 - Keep changes additive and idempotent. Never edit an already-applied migration.
 - After any schema change, regenerate `eclipse-web/src/types/database.types.ts` in the same change set. *Miss → web app compiles against stale types and fails at runtime.*
 - Run `supabase db lint` and pgTAP RLS/Storage tests (`supabase test db`) before merging.

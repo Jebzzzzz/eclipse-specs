@@ -2,7 +2,7 @@
 
 **Purpose:** This document describes the approved MVP architecture of the Eclipse (OJT Chronicle) ecosystem and the boundaries between `eclipse-specs`, `eclipse-api` (Supabase), `eclipse-web` (React + Vite PWA), and `eclipse-android` (reserved, post-MVP).
 
-**Confidence note:** Verified against `README.md`, `business-logic-v1.1-proposed.md` (approved MVP baseline), and `db-schema/v1.0.0.sql` on 2026-11-20. Application repos are still scaffolds without runtime code.
+**Confidence note:** Verified against `README.md`, `analysis/business-logic-v1.1-proposed.md` (approved MVP baseline), and `design/db-schema/v1.0.0.sql` on 2026-11-20. Application repos are still scaffolds without runtime code.
 
 ## One-paragraph model
 
@@ -12,10 +12,10 @@ Eclipse (OJT Chronicle) is a single-user, student-first Progressive Web App back
 
 | Component                                | Owns                                                                                      | Must not own                                            |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| [eclipse-specs](../)                     | Approved requirements, schema baseline (`db-schema/v1.0.0.sql`), contracts, git & skills  | Runtime code or app state                               |
-| [eclipse-api](../../eclipse-api)         | Supabase migrations, RLS & Storage policies, Auth config, Edge Functions, pgTAP tests     | Frontend UI or browser DOCX rendering                   |
-| [eclipse-web](../../eclipse-web)         | React + Vite PWA UI, client-side validation, image compression/EXIF strip, DOCX export    | Service-role keys, OpenAI keys, or authoritative authz  |
-| [eclipse-android](../../eclipse-android) | Reserved for future native Android client (out of scope for MVP)                          | Any implementation until scope is formally approved     |
+| [eclipse-specs](../../)                     | Approved requirements, schema baseline (`design/db-schema/v1.0.0.sql`), contracts, git & skills  | Runtime code or app state                               |
+| [eclipse-api](../../../eclipse-api)         | Supabase migrations, RLS & Storage policies, Auth config, Edge Functions, pgTAP tests     | Frontend UI or browser DOCX rendering                   |
+| [eclipse-web](../../../eclipse-web)         | React + Vite PWA UI, client-side validation, image compression/EXIF strip, DOCX export    | Service-role keys, OpenAI keys, or authoritative authz  |
+| [eclipse-android](../../../eclipse-android) | Reserved for future native Android client (out of scope for MVP)                          | Any implementation until scope is formally approved     |
 
 ## End-to-end data flow
 

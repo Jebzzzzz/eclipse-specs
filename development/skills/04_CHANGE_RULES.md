@@ -8,7 +8,7 @@
 
 ### 1. Product requirements and app behavior
 
-- Change set: [eclipse-specs](../), API, web client, Android client
+- Change set: [eclipse-specs](../../), API, web client, Android client
 - Miss → a product request is implemented in one repo and reinterpreted differently elsewhere, causing inconsistent behavior and support churn.
 - Retest: user flow, auth behavior, role-based access, and release notes.
 

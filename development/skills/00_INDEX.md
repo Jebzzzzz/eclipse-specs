@@ -2,7 +2,7 @@
 
 **Purpose:** This is the reading order and maintenance map for the Eclipse ecosystem skills set. Use it to orient new contributors and to record the last verified state of the repository.
 
-**Confidence note:** Verified against the workspace on 2026-11-20. Approved MVP specifications (`business-logic-v1.1-proposed.md`, `README.md`, `db-design-choices.md`, and `db-schema/v1.0.0.sql`) are in place; the application repositories (`eclipse-api`, `eclipse-web`, `eclipse-android`) remain scaffolds with only `AGENTS.md`. The code wins once implementation lands.
+**Confidence note:** Verified against the workspace on 2026-11-20. Approved MVP specifications (`analysis/business-logic-v1.1-proposed.md`, `README.md`, `design/db-design-choices.md`, and `design/db-schema/v1.0.0.sql`) are in place; the application repositories (`eclipse-api`, `eclipse-web`, `eclipse-android`) remain scaffolds with only `AGENTS.md`. The code wins once implementation lands.
 
 ## Reading order by task
 
@@ -49,7 +49,7 @@
 
 ### 2026-11-20
 
-- Refreshed `00_INDEX`, `01_ARCHITECTURE`, `02_PROJECT_STRUCTURE`, `07_DATABASE`, `08_API`, `15_KNOWN_LIMITATIONS`, and `INBOX` to align with approved Business Logic v1.1, `README.md`, `db-design-choices.md`, and `db-schema/v1.0.0.sql`.
+- Refreshed `00_INDEX`, `01_ARCHITECTURE`, `02_PROJECT_STRUCTURE`, `07_DATABASE`, `08_API`, `15_KNOWN_LIMITATIONS`, and `INBOX` to align with approved Business Logic v1.1, `README.md`, `design/db-design-choices.md`, and `design/db-schema/v1.0.0.sql`.
 - Fixed broken relative repo links (`../../eclipse-*`) and cleared resolved placeholder intake notes.
 
 ### 2026-11-17
