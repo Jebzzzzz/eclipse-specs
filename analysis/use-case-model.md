@@ -1,6 +1,6 @@
 # Use Case Model
 
-TITLE: Development of a Web-Based OJT Documentation and Manuscript Preparation System using React and Supabase for On-the-Job Training Students
+TITLE: Development of a Web-Based Internship Documentation and Report Preparation System using React and Supabase for On-the-Job Training Students
 TEAM: Noecier
 
 ## Diagram
