@@ -36,9 +36,18 @@ Follow [db-design-choices.md](../../design/db-design-choices.md):
 
 **Private Storage bucket:** `evidence` (`public = false`, 5 MB limit, `image/jpeg`, `image/png`, `image/webp`), path `{user_uuid}/{entry_uuid}/{attachment_uuid}.{ext}`.
 
+## Additive Forward Migration (`v1.0.1.sql` — UR2 & UR9)
+
+| Table / Extension     | Purpose                                                                           | Client privileges (RLS-gated) |
+| --------------------- | --------------------------------------------------------------------------------- | ----------------------------- |
+| `profiles` *(altered)*| Adds `role` (`student`/`admin`), `is_active`, `deactivated_at` with trigger blocking non-`service_role` self-escalation | `SELECT, UPDATE` (own, non-role columns only) |
+| `subscriptions`       | Recurring `student_pro` (`PHP 69/mo`) plans & billing periods                     | `SELECT` (own) only           |
+| `entitlement_packs`   | One-time `export_ai_pack` (`PHP 99`: 100 AI credits, 5 DOCX exports)              | `SELECT` (own) only           |
+| `payment_receipts`    | PayMongo checkout & settled payment ledger with idempotency keys                  | `SELECT` (own) only           |
+
 ## Migration strategy
 
-- Authoritative spec baseline lives in `eclipse-specs/design/db-schema/v1.0.0.sql`; executable migrations live in `eclipse-api/supabase/migrations/`.
+- Authoritative spec baselines live in `eclipse-specs/design/db-schema/v1.0.0.sql` and `v1.0.1.sql`; executable migrations live in `eclipse-api/supabase/migrations/`.
 - Keep changes additive and idempotent. Never edit an already-applied migration.
 - After any schema change, regenerate `eclipse-web/src/types/database.types.ts` in the same change set. *Miss → web app compiles against stale types and fails at runtime.*
 - Run `supabase db lint` and pgTAP RLS/Storage tests (`supabase test db`) before merging.

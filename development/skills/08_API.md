@@ -16,7 +16,10 @@
 | `enhance-description` | User JWT    | Verifies ownership, `profiles.ai_consent_at`, input length, style, and daily rate limit (`ai_usage` vs. `app_settings.ai.requests_per_day`); reads `work_entries.description` server-side; enforces idempotency via `request_id`; creates `ai` revision (`service_role`); calls OpenAI; logs `ai_usage`. |
 | `delete-attachment`   | User JWT    | Verifies ownership of `entry_attachments` row; deletes the Storage object from `evidence` bucket; removes (or archives) the metadata row via `service_role`. |
 | `delete-entry`        | User JWT    | Verifies ownership of `work_entries` row; deletes all Storage objects for the entry from `evidence`; explicitly deletes `entry_attachments`, `entry_revisions`, and `work_entries` rows (no DB cascades exist on domain tables). |
-| `delete-account`      | User JWT    | Verifies caller; removes all Storage objects under `{user_uuid}/` in `evidence`; explicitly deletes user rows from `ai_usage`, `entry_revisions`, `entry_attachments`, `work_entries`, `entry_categories`, and `ojt_profiles`; deletes the `auth.users` account (cascading to `profiles`). |
+| `delete-account`      | User JWT    | Verifies caller; removes all Storage objects under `{user_uuid}/` in `evidence`; explicitly deletes user rows from `ai_usage`, `entry_revisions`, `entry_attachments`, `work_entries`, `entry_categories`, `ojt_profiles`, `subscriptions`, `entitlement_packs`, and `payment_receipts`; deletes the `auth.users` account (cascading to `profiles`). |
+| `create-checkout`     | User JWT    | Creates a PayMongo GCash/Maya checkout session for `student_pro` (`PHP 69/mo`) or `export_ai_pack` (`PHP 99`), writes a `pending` row to `payment_receipts` with an idempotency key, and returns the hosted checkout URL. |
+| `paymongo-webhook`    | Webhook Sig | Verifies PayMongo webhook HMAC signature (`verify_jwt = false`), enforces `idempotency_key` deduplication, marks `payment_receipts` paid, and activates `subscriptions` or `entitlement_packs` using `service_role`. |
+| `admin-manage-user`   | Admin JWT   | Verifies caller has `profiles.role = 'admin'`, then updates target `profiles.role` or `is_active`/`deactivated_at` via `service_role` (UR2 / FR 2.1). |
 
 ## Edge Function Response Convention
 

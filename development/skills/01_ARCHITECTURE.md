@@ -40,8 +40,13 @@ Eclipse (OJT Chronicle) is a single-user, student-first Progressive Web App back
 **Status:** accepted
 **Context / Choice / Alternatives / Consequences:** Multi-role portals and a custom backend would slow time-to-market. Chose a single-user student PWA (`eclipse-web`) on Supabase (`eclipse-api`), deferring reviewer/admin portals, manuscript builder, and `eclipse-android`. Consequence: faster MVP delivery, with offline-first UUID schema conventions preserved in `v1.0.0.sql` for future sync.
 
+### Decision: MVP Operational Stack, AI Model & Licensing Defaults (2026-12-21)
+
+**Status:** accepted (closes Gap `G-05` prior to `BECL`/`WECL` build)
+**Context / Choice / Alternatives / Consequences:** Five operational items were previously TBD. Selected lean Philippine-compatible defaults: **Cloudflare Pages** (free static PWA hosting; alt: Vercel), **Resend** (transactional SMTP for verification/password reset; alt: Brevo), **OpenAI `gpt-4o-mini`** (`$0.15/$0.60` per 1M tokens with server-side monthly spend cap; alt: `gpt-4.1-mini`), **Team Noecier Google Cloud OAuth project** (owned by Technical Lead), and **Proprietary (All Rights Reserved)** license aligned with the commercial startup model in `planning/feasibility-analysis.md`. Consequence: predictable `>85%` gross margin on `PHP 69/mo` Student Pro and zero fixed web hosting overhead in Years 1–3.
+
 ## Ranked debt register
 
-1. Application repos (`eclipse-api`, `eclipse-web`) have no committed source code, migrations, or CI yet.
+1. Application repos (`eclipse-api`, `eclipse-web`) have no committed source code, executable migrations, or CI yet.
 2. Edge Function request/response JSON schemas need concrete payload specs once `eclipse-api` implementation begins.
-3. Hosting provider, SMTP provider, and AI budget/model selection remain TBD.
+3. Additive forward migration `design/db-schema/v1.0.1.sql` (UR2 admin roles + UR9 billing/PayMongo tables) is authored in specs and must be applied sequentially after `v1.0.0.sql` during `eclipse-api` bootstrap.
